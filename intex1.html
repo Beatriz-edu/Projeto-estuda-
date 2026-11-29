@@ -1,0 +1,380 @@
+<!DOCTYPE html>
+<html lang="pt-BR" data-bs-theme="light">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Estudaê – Plataforma de Apoio Educacional e CCEJA</title>
+    
+    <!-- Bootstrap 5.3 CSS -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+    <!-- Bootstrap Icons -->
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css">
+    <!-- Google Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Poppins:wght@600;700;800&display=swap" rel="stylesheet">
+
+    <style>
+        :root {
+            --cor-primaria: #0a2540;      /* Azul Profundo / Preto elegante */
+            --cor-secundaria: #d32f2f;    /* Vermelho Destaque */
+            --cor-fundo-claro: #f8f9fa;
+        }
+
+        body {
+            font-family: 'Inter', sans-serif;
+            transition: background-color 0.3s ease, color 0.3s ease;
+        }
+
+        h1, h2, h3, h4, .navbar-brand {
+            font-family: 'Poppins', sans-serif;
+        }
+
+        .navbar {
+            background-color: var(--cor-primaria);
+            border-bottom: 3px solid var(--cor-secundaria);
+        }
+
+        .navbar-brand span {
+            color: var(--cor-secundaria);
+        }
+
+        .hero-section {
+            background: linear-gradient(135deg, #0a2540 0%, #1e3c72 100%);
+            color: white;
+            padding: 90px 0;
+        }
+
+        .btn-vermelho {
+            background-color: var(--cor-secundaria);
+            color: #fff;
+            font-weight: 600;
+            border: none;
+            padding: 12px 28px;
+            border-radius: 8px;
+            transition: all 0.3s ease;
+        }
+
+        .btn-vermelho:hover {
+            background-color: #b71c1c;
+            color: #fff;
+            transform: translateY(-2px);
+        }
+
+        .card-custom {
+            border: none;
+            border-radius: 12px;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.08);
+            transition: transform 0.3s ease;
+            height: 100%;
+        }
+
+        .card-custom:hover {
+            transform: translateY(-5px);
+        }
+
+        .icone-box {
+            width: 60px;
+            height: 60px;
+            border-radius: 12px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.8rem;
+            margin-bottom: 15px;
+        }
+
+        /* Estilo do Quiz Interativo */
+        .quiz-box {
+            background: rgba(211, 47, 47, 0.05);
+            border: 2px dashed var(--cor-secundaria);
+            border-radius: 12px;
+            padding: 25px;
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Barra de Navegação -->
+    <nav class="navbar navbar-expand-lg navbar-dark sticky-top">
+        <div class="container">
+            <a class="navbar-brand fw-bold fs-4" href="#">
+                <i class="bi bi-book-half me-2 text-danger"></i>Estuda<span>ê</span>
+            </a>
+            
+            <div class="d-flex align-items-center gap-2">
+                <!-- Botão de Modo Escuro / Claro -->
+                <button class="btn btn-outline-light btn-sm rounded-pill px-3" id="btnModoEscuro" onclick="alternarModo()">
+                    <i class="bi bi-moon-fill me-1" id="iconeModo"></i> <span id="textoModo">Modo Escuro</span>
+                </button>
+                
+                <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
+                    <span class="navbar-toggler-icon"></span>
+                </button>
+            </div>
+
+            <div class="collapse navbar-collapse" id="navbarNav">
+                <ul class="navbar-nav ms-auto align-items-lg-center gap-lg-3 mt-3 mt-lg-0">
+                    <li class="nav-item"><a class="nav-link active" href="#inicio">Início</a></li>
+                    <li class="nav-item"><a class="nav-link" href="#materias">Ensino Médio & CCEJA</a></li>
+                    <li class="nav-item"><a class="nav-link" href="#capacitacao">Pacote Office</a></li>
+                    <li class="nav-item"><a class="nav-link" href="#jogos">Jogos & Quizzes</a></li>
+                    <li class="nav-item"><a class="nav-link" href="#sobre">Sobre o Projeto</a></li>
+                </ul>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Seção Principal (Hero) -->
+    <header id="inicio" class="hero-section">
+        <div class="container">
+            <div class="row align-items-center gy-4">
+                <div class="col-lg-7">
+                    <span class="badge bg-danger mb-3 px-3 py-2 rounded-pill fw-semibold">
+                        Educação Gratuita • Jovens, Adultos e Idosos (CCEJA)
+                    </span>
+                    <h1 class="display-5 fw-bold mb-3">
+                        Transforme seu futuro com educação acessível e prática.
+                    </h1>
+                    <p class="lead mb-4 opacity-90">
+                        Apoio completo para o Ensino Médio, preparação para exames de supletivo (CCEJA) e capacitação para o mercado de trabalho com minicursos gratuitos.
+                    </p>
+                    <div class="d-flex flex-wrap gap-3">
+                        <a href="#materias" class="btn btn-vermelho">
+                            <i class="bi bi-play-circle me-2"></i>Começar a Estudar
+                        </a>
+                        <a href="#jogos" class="btn btn-outline-light px-4 py-2 fw-semibold">
+                            <i class="bi bi-controller me-2"></i>Jogos e Quizzes
+                        </a>
+                    </div>
+                </div>
+                <div class="col-lg-5">
+                    <div class="card p-4 shadow-lg border-0 bg-body text-body rounded-4">
+                        <h4 class="fw-bold mb-3 text-danger"><i class="bi bi-star-fill me-2"></i>Por que estudar conosco?</h4>
+                        <ul class="list-unstyled mb-0 gap-3 d-flex flex-column">
+                            <li><i class="bi bi-check-circle-fill text-danger me-2"></i> <strong>Linguagem Simples:</strong> Ideal para todas as idades, do jovem ao idoso.</li>
+                            <li><i class="bi bi-check-circle-fill text-danger me-2"></i> <strong>Vídeos e Apostilas:</strong> Conteúdos selecionados do YouTube e Google Drive.</li>
+                            <li><i class="bi bi-check-circle-fill text-danger me-2"></i> <strong>100% Gratuito:</strong> Sem taxas ou cadastros complexos.</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <!-- Seção 1: Matérias e Conteúdos Reais -->
+    <section id="materias" class="py-5">
+        <div class="container py-4">
+            <div class="text-center mb-5">
+                <h2 class="fw-bold">Matérias de Apoio (Ensino Médio e CCEJA)</h2>
+                <p class="text-muted mx-auto" style="max-width: 600px;">
+                    Escolha uma matéria abaixo para acessar videoaulas recomendadas e materiais de estudo em PDF.
+                </p>
+            </div>
+
+            <div class="row g-4">
+                <!-- Matemática -->
+                <div class="col-md-4">
+                    <div class="card card-custom p-4 bg-body text-body">
+                        <div class="icone-box bg-danger bg-opacity-10 text-danger">
+                            <i class="bi bi-calculator"></i>
+                        </div>
+                        <h4 class="fw-bold">Matemática Básica</h4>
+                        <p class="text-muted small">
+                            Aprenda frações, regra de três, porcentagem, equações e raciocínio lógico focado em provas.
+                        </p>
+                        <div class="mt-auto pt-3 border-top d-flex flex-column gap-2">
+                            <a href="https://www.youtube.com/results?search_query=matematica+basica+enem+cceja" target="_blank" class="btn btn-outline-danger btn-sm">
+                                <i class="bi bi-youtube me-1"></i>Assistir Aulas no YouTube
+                            </a>
+                            <a href="https://www.gov.br/mec" target="_blank" class="btn btn-link text-decoration-none small text-muted">
+                                <i class="bi bi-file-earmark-pdf me-1"></i>Material de Apoio (MEC)
+                            </a>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Português -->
+                <div class="col-md-4">
+                    <div class="card card-custom p-4 bg-body text-body">
+                        <div class="icone-box bg-primary bg-opacity-10 text-primary">
+                            <i class="bi bi-journal-richtext"></i>
+                        </div>
+                        <h4 class="fw-bold">Língua Portuguesa</h4>
+                        <p class="text-muted small">
+                            Interpretação de textos, gramática aplicada, redação e leitura para o dia a dia e exames.
+                        </p>
+                        <div class="mt-auto pt-3 border-top d-flex flex-column gap-2">
+                            <a href="https://www.youtube.com/results?search_query=portugues+interpretacao+de+texto+enem" target="_blank" class="btn btn-outline-primary btn-sm">
+                                <i class="bi bi-youtube me-1"></i>Assistir Aulas no YouTube
+                            </a>
+                            <a href="https://www.todamateria.com.br/portugues/" target="_blank" class="btn btn-link text-decoration-none small text-muted">
+                                <i class="bi bi-globe me-1"></i>Portal Toda Matéria
+                            </a>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Inglês -->
+                <div class="col-md-4">
+                    <div class="card card-custom p-4 bg-body text-body">
+                        <div class="icone-box bg-success bg-opacity-10 text-success">
+                            <i class="bi bi-translate"></i>
+                        </div>
+                        <h4 class="fw-bold">Língua Inglesa</h4>
+                        <p class="text-muted small">
+                            Leitura instrumental, vocabulário essencial para provas e palavras comuns no trabalho.
+                        </p>
+                        <div class="mt-auto pt-3 border-top d-flex flex-column gap-2">
+                            <a href="https://www.youtube.com/results?search_query=ingles+instrumental+para+iniciantes" target="_blank" class="btn btn-outline-success btn-sm">
+                                <i class="bi bi-youtube me-1"></i>Assistir Aulas no YouTube
+                            </a>
+                            <a href="https://www.duolingo.com" target="_blank" class="btn btn-link text-decoration-none small text-muted">
+                                <i class="bi bi-phone me-1"></i>Praticar no Duolingo
+                            </a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Seção 2: Capacitação Profissional (Pacote Office) -->
+    <section id="capacitacao" class="py-5 bg-body-secondary">
+        <div class="container py-4">
+            <div class="text-center mb-5">
+                <h2 class="fw-bold">Capacitação Profissional (Pacote Office)</h2>
+                <p class="text-muted">Ferramentas essenciais para conseguir um bom emprego ou organizar seus negócios.</p>
+            </div>
+
+            <div class="row g-4">
+                <div class="col-md-4">
+                    <div class="card card-custom p-4 bg-body text-body">
+                        <h5 class="fw-bold text-primary"><i class="bi bi-file-earmark-word me-2"></i>Microsoft Word</h5>
+                        <p class="text-muted small">Criação de currículos, ofícios, cartas e formatação de textos profissionais.</p>
+                        <a href="https://www.youtube.com/results?search_query=curso+de+word+para+iniciantes" target="_blank" class="btn btn-primary btn-sm mt-auto">Ver Aulas de Word</a>
+                    </div>
+                </div>
+                <div class="col-md-4">
+                    <div class="card card-custom p-4 bg-body text-body">
+                        <h5 class="fw-bold text-success"><i class="bi bi-file-earmark-excel me-2"></i>Microsoft Excel</h5>
+                        <p class="text-muted small">Controle financeiro pessoal, planilhas de gastos, tabelas e cálculos automáticos.</p>
+                        <a href="https://www.youtube.com/results?search_query=curso+de+excel+basico+para+iniciantes" target="_blank" class="btn btn-success btn-sm mt-auto">Ver Aulas de Excel</a>
+                    </div>
+                </div>
+                <div class="col-md-4">
+                    <div class="card card-custom p-4 bg-body text-body">
+                        <h5 class="fw-bold text-danger"><i class="bi bi-file-earmark-ppt me-2"></i>PowerPoint</h5>
+                        <p class="text-muted small">Aprenda a criar apresentações visuais bonitas para trabalhos ou palestras.</p>
+                        <a href="https://www.youtube.com/results?search_query=curso+de+powerpoint+para+iniciantes" target="_blank" class="btn btn-danger btn-sm mt-auto">Ver Aulas de PowerPoint</a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Seção 3: Jogos e Quizzes Interativos -->
+    <section id="jogos" class="py-5">
+        <div class="container py-4">
+            <div class="text-center mb-5">
+                <span class="badge bg-dark px-3 py-2 rounded-pill mb-2">Aprenda Jogando</span>
+                <h2 class="fw-bold">Quiz Rápido de Fixação</h2>
+                <p class="text-muted">Teste seus conhecimentos com perguntas práticas e veja o resultado na hora!</p>
+            </div>
+
+            <div class="row justify-content-center">
+                <div class="col-lg-8">
+                    <div class="quiz-box shadow-sm bg-body">
+                        <h4 id="perguntaTexto" class="fw-bold mb-4">1. Quanto é 25% de 200?</h4>
+                        <div id="opcoesQuiz" class="d-flex flex-column gap-3 mb-3">
+                            <button class="btn btn-outline-dark text-start p-3" onclick="responder(0)">A) 25</button>
+                            <button class="btn btn-outline-dark text-start p-3" onclick="responder(1)">B) 50</button>
+                            <button class="btn btn-outline-dark text-start p-3" onclick="responder(2)">C) 75</button>
+                            <button class="btn btn-outline-dark text-start p-3" onclick="responder(3)">D) 100</button>
+                        </div>
+                        <div id="resultadoQuiz" class="fw-bold fs-5 text-center mt-3"></div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Rodapé -->
+    <footer class="py-4 bg-dark text-light">
+        <div class="container text-center">
+            <p class="mb-1 fw-bold">Projeto Estudaê – Extensão Acadêmica AEDB (Resende/RJ)</p>
+            <small class="text-muted">Desenvolvido para apoiar jovens, adultos e idosos na educação e no mercado de trabalho.</small>
+        </div>
+    </footer>
+
+    <!-- Bootstrap JS & Script do Quiz + Modo Escuro -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+    <script>
+        // Lógica do Modo Escuro / Claro
+        function alternarModo() {
+            const html = document.documentElement;
+            const textoModo = document.getElementById('textoModo');
+            const iconeModo = document.getElementById('iconeModo');
+
+            if (html.getAttribute('data-bs-theme') === 'light') {
+                html.setAttribute('data-bs-theme', 'dark');
+                textoModo.innerText = 'Modo Claro';
+                iconeModo.className = 'bi bi-sun-fill me-1';
+            } else {
+                html.setAttribute('data-bs-theme', 'light');
+                textoModo.innerText = 'Modo Escuro';
+                iconeModo.className = 'bi bi-moon-fill me-1';
+            }
+        }
+
+        // Lógica do Quiz Interativo
+        const questoes = [
+            {
+                pergunta: "1. Quanto é 25% de 200?",
+                opcoes: ["A) 25", "B) 50", "C) 75", "D) 100"],
+                correta: 1
+            },
+            {
+                pergunta: "2. Qual das alternativas apresenta a função correta do programa Microsoft Excel?",
+                opcoes: ["A) Criar textos e cartas", "B) Fazer planilhas e cálculos", "C) Editar vídeos", "D) Navegar na internet"],
+                correta: 1
+            },
+            {
+                pergunta: "3. Na frase 'O aluno estudou muito', qual é a classe gramatical da palavra 'estudou'?",
+                opcoes: ["A) Substantivo", "B) Adjetivo", "C) Verbo", "D) Pronome"],
+                correta: 2
+            }
+        ];
+
+        let questaoAtual = 0;
+
+        function responder(opcaoEscolhida) {
+            const resultado = document.getElementById('resultadoQuiz');
+            if (opcaoEscolhida === questoes[questaoAtual].correta) {
+                resultado.innerHTML = '<span class="text-success"><i class="bi bi-check-circle-fill me-2"></i>Resposta Correta! Parabéns!</span>';
+            } else {
+                resultado.innerHTML = '<span class="text-danger"><i class="bi bi-x-circle-fill me-2"></i>Ops, resposta incorreta. Tente a próxima!</span>';
+            }
+
+            setTimeout(() => {
+                questaoAtual++;
+                if (questaoAtual < questoes.length) {
+                    carregarQuestao();
+                    resultado.innerHTML = '';
+                } else {
+                    resultado.innerHTML = '<span class="text-primary"><i class="bi bi-trophy-fill me-2"></i>Você concluiu o quiz de hoje! Excelente revisão!</span>';
+                    document.getElementById('opcoesQuiz').innerHTML = '';
+                    document.getElementById('perguntaTexto').innerText = 'Fim do Quiz de Fixação!';
+                }
+            }, 2000);
+        }
+
+        function carregarQuestao() {
+            const q = questoes[questaoAtual];
+            document.getElementById('perguntaTexto').innerText = q.pergunta;
+            const botoes = document.getElementById('opcoesQuiz').children;
+            for (let i = 0; i < botoes.length; i++) {
+                botoes[i].innerText = q.opcoes[i];
+            }
+        }
+    </script>
+</body>
+</html>
